@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>아랍어 자음·모음 학습</title>
+<style>
+  body { font-family: sans-serif; max-width: 800px; margin: 20px auto; padding: 0 15px; background: #f8fafc; }
+  .btns { margin-bottom: 16px; display: flex; justify-content: center; gap: 10px; }
+  button { padding: 10px 18px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; background: #e2e8f0; font-size: 0.95rem; }
+  button.primary { background: #2563eb; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 10px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 8px; text-align: center; }
+  .ar { font-size: 2.3rem; font-weight: bold; }
+  .ko { font-size: 0.85rem; color: #2563eb; font-weight: bold; margin: 6px 0 8px; }
+  .card button { width: 100%; padding: 6px; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+
+<div class="btns">
+  <button class="primary" id="t1" onclick="setTab('c')">자음 28개</button>
+  <button id="t2" onclick="setTab('v')">모음 6개 + 받침</button>
+</div>
+<div class="grid" id="grid"></div>
+
+<script>
+const D = {
+  c: [
+    ['ا','أَلِف','알리프(묵음)'],['ب','بَا','바(ㅂ)'],['ت','تَا','따(ㅌ)'],['ث','ثَا','싸(ㅆ)'],
+    ['ج','جِيم','짐(ㅈ)'],['ح','حَا','하(ㅎ)'],['خ','خَا','카(ㅋ)'],['د','دَال','달(ㄷ)'],
+    ['ذ','ذَال','딸(ㄸ)'],['ر','رَا','라(ㄹ)'],['ز','زَاي','자이(ㅈ)'],['س','سِين','신(ㅅ)'],
+    ['ش','شِين','쉰(ㅅ)'],['ص','صَاد','사드(ㅅ)'],['ض','ضَاد','다드(ㄷ)'],['ط','طَا','타(ㅌ)'],
+    ['ظ','ظَا','자(ㅈ)'],['ع','عَيْن','아인(ㅇ)'],['غ','غَيْن','가인(ㄱ)'],['ف','فَا','파(ㅍ)'],
+    ['ق','قَاف','까프(ㄲ)'],['ك','كَاف','카프(ㅋ)'],['ل','لَام','람(ㄹ)'],['م','مِيم','밈(ㅁ)'],
+    ['ن','نُون','눈(ㄴ)'],['ه','هَا','하(ㅎ)'],['و','وَاو','와우(우)'],['ي','يَا','야(이)']
+  ],
+  v: [
+    ['بَ','بَ','바(ㅏ)'],['بِ','بِ','비(ㅣ)'],['بُ','بُ','부(ㅜ)'],
+    ['بَا','بَا','바—(ㅏ—)'],['بِي','بِي','비—(ㅣ—)'],['بُو','بُو','부—(ㅜ—)'],['بْ','بْ','브(받침)']
+  ]
+};
+
+function say(txt) {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = 'ar-SA'; u.rate = 0.85;
+  speechSynthesis.speak(u);
+}
+
+function setTab(t) {
+  document.getElementById('t1').className = t==='c' ? 'primary' : '';
+  document.getElementById('t2').className = t==='v' ? 'primary' : '';
+  const g = document.getElementById('grid'); g.innerHTML = '';
+  D[t].forEach(item => {
+    const d = document.createElement('div');
+    d.className = 'card';
+    d.innerHTML = `<div class="ar">${item[0]}</div><div class="ko">${item[2]}</div><button type="button">🔊 듣기</button>`;
+    d.querySelector('button').onclick = () => say(item[1]);
+    g.appendChild(d);
+  });
+}
+
+setTab('c');
+</script>
+</body>
+</html>
